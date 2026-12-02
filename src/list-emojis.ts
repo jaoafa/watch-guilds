@@ -48,10 +48,7 @@ export class ListEmojis {
     const previous = ListEmojis.queues.get(baseGuild.id) ?? Promise.resolve()
     const current = previous.then(() => this.generateUnlocked(baseGuild))
     // 失敗した実行が後続をブロックしないようエラーは握りつぶす。呼び出し元には `current` 経由で届く
-    const tail = current.then(
-      () => undefined,
-      () => undefined
-    )
+    const tail = current.then(() => undefined).catch(() => undefined)
     ListEmojis.queues.set(baseGuild.id, tail)
     try {
       await current

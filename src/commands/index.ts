@@ -24,20 +24,20 @@ interface PermissionPermission {
 
 export type Permission = UserPermission | RolePermission | PermissionPermission
 
-export abstract class BaseCommand {
+export interface BaseCommand {
   /** 定義: スラッシュサブコマンド */
-  abstract definition(
+  definition(
     guild: BaseGuild
   ): SlashCommandSubcommandBuilder | SlashCommandSubcommandGroupBuilder | null
 
   /** 定義: 各サーバへの登録条件 */
-  abstract conditions(guild: BaseGuild): boolean
+  conditions(guild: BaseGuild): boolean
 
   /** 権限: サブコマンドの実行に必要なユーザー・ロール・パーミッション。NULLが指定された場合はすべて許可 */
-  abstract get permissions(): Permission[] | null
+  readonly permissions: Permission[] | null
 
   /** 実行: サブコマンドの実行定義 */
-  abstract execute(
+  execute(
     discord: Discord,
     interaction: ChatInputCommandInteraction
   ): Promise<void>

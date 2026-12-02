@@ -5,6 +5,7 @@ import {
   GatewayIntentBits,
   Guild,
   GuildPremiumTier,
+  MessageFlags,
   SlashCommandBuilder,
   SlashCommandSubcommandBuilder,
   SlashCommandSubcommandGroupBuilder,
@@ -127,11 +128,10 @@ export class Discord {
   }
 
   async onInteractionCreate(interaction: BaseInteraction) {
-    if (!interaction.isChatInputCommand()) {
-      return
-    }
-
-    if (interaction.command?.name !== 'watch-guilds') {
+    if (
+      !interaction.isChatInputCommand() ||
+      interaction.command?.name !== 'watch-guilds'
+    ) {
       return
     }
     const guild = interaction.guild
@@ -168,7 +168,7 @@ export class Discord {
       if (!permissions.every(Boolean)) {
         await interaction.reply({
           content: 'このコマンドを実行する権限がありません。',
-          ephemeral: true,
+          flags: MessageFlags.Ephemeral,
         })
         return
       }

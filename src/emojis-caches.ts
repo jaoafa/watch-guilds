@@ -72,7 +72,7 @@ export class EmojisCache {
       path,
       JSON.stringify({
         guild,
-        emojis,
+        emojis: emojis.toJSON(),
       })
     )
   }
