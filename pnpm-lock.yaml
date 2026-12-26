@@ -204,8 +204,8 @@ importers:
         specifier: 10.17.0
         version: 10.17.0
       natsort:
-        specifier: 2.1.0
-        version: 2.1.0
+        specifier: 2.1.1
+        version: 2.1.1
       npm-run-all2:
         specifier: 9.1.0
         version: 9.1.0
@@ -1311,8 +1311,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  natsort@2.1.0:
-    resolution: {integrity: sha512-JAhDDjwipwi0QSWUsUfEUXdcodJOcxU22DEJTIL7/rIXtp923QEShBFP8AdrQEwWXAycbuE8/ROirmR+GzE8dA==}
+  natsort@2.1.1:
+    resolution: {integrity: sha512-WffWDTIV0Wlv3L3G0WyxXjnB3lCPe4gGdikiYHH4IewdWOc0dHQmdprG/i/aQ8Svj6S2PpWABmg/ICKsKULbdw==}
 
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
@@ -2692,7 +2692,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  natsort@2.1.0: {}
+  natsort@2.1.1: {}
 
   natural-compare@1.4.0: {}
 
